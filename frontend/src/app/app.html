@@ -1,0 +1,16 @@
+<nav class="navbar navbar-dark bg-dark px-3">
+  <span class="navbar-brand d-flex align-items-center">
+    <img src="logo.png" alt="IT Incident Tracker logo" height="36" class="me-2">
+    IT Incident Tracker
+  </span>
+
+  @if (auth.isLoggedIn()) {
+    <button class="btn btn-outline-light" (click)="auth.logout()">Logout</button>
+  } @else {
+    <a class="btn btn-outline-light" routerLink="/login">Login</a>
+  }
+</nav>
+
+<main class="container my-4">
+  <router-outlet />
+</main>

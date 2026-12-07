@@ -1,0 +1,26 @@
+@import "bootstrap/dist/css/bootstrap.min.css";
+
+/* Page background and font */
+body {
+  background-color: #f5f6f8;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* White card look for the table and forms */
+.table {
+  background-color: white;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+form {
+  background-color: white;
+  padding: 24px;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Red accent line under the nav bar */
+nav.navbar {
+  border-bottom: 3px solid #dc3545;
+}
