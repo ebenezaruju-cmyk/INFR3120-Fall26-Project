@@ -10,7 +10,7 @@ export const routes: Routes = [
   { path: '', component: HomePage },
   { path: 'login', component: LoginPage },
   { path: 'register', component: RegisterPage },
-  { path: 'incidents/new', component: IncidentFormPage },
+  { path: 'incidents/new', component: IncidentFormPage, canActivate: [authGuard] },
   { path: 'incidents/:id/edit', component: IncidentFormPage, canActivate: [authGuard] },
   { path: '**', redirectTo: '' }
 ];

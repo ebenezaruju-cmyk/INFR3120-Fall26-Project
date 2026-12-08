@@ -9,7 +9,6 @@ import { IncidentService } from '../incident.service';
   template: `
     <div class="row justify-content-center">
       <div class="col-md-6">
-        <!-- The heading and button change depending on whether we are creating or editing -->
         <h1 class="mb-4">{{ id ? 'Edit Incident' : 'Report New Incident' }}</h1>
 
         @if (error()) {
@@ -23,8 +22,24 @@ import { IncidentService } from '../incident.service';
           </div>
 
           <div class="mb-3">
-            <label for="severity" class="form-label">Severity</label>
-            <select id="severity" name="severity" class="form-select" [(ngModel)]="severity" required>
+            <label for="description" class="form-label">Description</label>
+            <textarea id="description" name="description" rows="3" class="form-control" [(ngModel)]="description" required></textarea>
+          </div>
+
+          <div class="mb-3">
+            <label for="category" class="form-label">Category</label>
+            <select id="category" name="category" class="form-select" [(ngModel)]="category">
+              <option value="Hardware">Hardware</option>
+              <option value="Software">Software</option>
+              <option value="Network">Network</option>
+              <option value="Security">Security</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label for="priority" class="form-label">Priority</label>
+            <select id="priority" name="priority" class="form-select" [(ngModel)]="priority">
               <option value="Low">Low</option>
               <option value="Medium">Medium</option>
               <option value="High">High</option>
@@ -38,7 +53,9 @@ import { IncidentService } from '../incident.service';
               <label for="status" class="form-label">Status</label>
               <select id="status" name="status" class="form-select" [(ngModel)]="status">
                 <option value="Open">Open</option>
+                <option value="In Progress">In Progress</option>
                 <option value="Resolved">Resolved</option>
+                <option value="Closed">Closed</option>
               </select>
             </div>
           }
@@ -59,7 +76,9 @@ export class IncidentFormPage implements OnInit {
   id: string | null = this.route.snapshot.paramMap.get('id');
 
   title = signal('');
-  severity = signal('Low');
+  description = signal('');
+  category = signal('Other');
+  priority = signal('Medium');
   status = signal('Open');
   error = signal('');
 
@@ -69,7 +88,9 @@ export class IncidentFormPage implements OnInit {
       this.service.getOne(this.id).subscribe({
         next: (incident) => {
           this.title.set(incident.title);
-          this.severity.set(incident.severity);
+          this.description.set(incident.description);
+          this.category.set(incident.category);
+          this.priority.set(incident.priority);
           this.status.set(incident.status);
         },
         error: () => this.error.set('Could not load this incident.')
@@ -82,7 +103,9 @@ export class IncidentFormPage implements OnInit {
     this.error.set('');
     const incident = {
       title: this.title(),
-      severity: this.severity(),
+      description: this.description(),
+      category: this.category(),
+      priority: this.priority(),
       status: this.status()
     };
     const request = this.id
@@ -91,7 +114,7 @@ export class IncidentFormPage implements OnInit {
 
     request.subscribe({
       next: () => this.router.navigate(['/']),
-      error: () => this.error.set('Something went wrong. Please try again.')
+      error: (err) => this.error.set(err.error?.message || 'Something went wrong. Please try again.')
     });
   }
 }

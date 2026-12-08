@@ -19,8 +19,7 @@ import { AuthService } from '../auth.service';
     <table class="table table-striped">
       <thead>
         <tr>
-          <th>Title</th><th>Severity</th><th>Status</th><th>Reported</th>
-          <!-- Actions column only appears when logged in -->
+          <th>Title</th><th>Category</th><th>Priority</th><th>Status</th><th>Reported</th>
           @if (auth.isLoggedIn()) { <th>Actions</th> }
         </tr>
       </thead>
@@ -28,9 +27,10 @@ import { AuthService } from '../auth.service';
         @for (i of incidents(); track i._id) {
           <tr>
             <td>{{ i.title }}</td>
-            <td>{{ i.severity }}</td>
+            <td>{{ i.category }}</td>
+            <td>{{ i.priority }}</td>
             <td>{{ i.status }}</td>
-            <td>{{ i.date }}</td>
+            <td>{{ i.createdAt?.slice(0, 10) }}</td>
             @if (auth.isLoggedIn()) {
               <td>
                 <a class="btn btn-sm btn-outline-primary me-2" [routerLink]="['/incidents', i._id, 'edit']">Edit</a>

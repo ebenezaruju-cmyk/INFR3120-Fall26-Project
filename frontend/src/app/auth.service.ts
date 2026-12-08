@@ -9,15 +9,15 @@ export class AuthService {
   private http = inject(HttpClient);
   private router = inject(Router);
 
-  // true when a login token is saved in the browser. The nav bar and route guard read this.
-  isLoggedIn = signal<boolean>(!!localStorage.getItem('token'));
+  // True when a token is saved in the browser; the nav bar reads this
+  isLoggedIn = signal(!!localStorage.getItem('token'));
 
   // Sends the new account details to the API
-  register(data: { username: string; password: string }) {
+  register(data: { username: string; email: string; password: string }) {
     return this.http.post(`${API_URL}/api/auth/register`, data);
   }
 
-  // Sends the login details. If it works, the API returns a token, which we save.
+  // Logs in, saves the returned token and marks the user as logged in
   login(data: { username: string; password: string }) {
     return this.http.post<{ token: string }>(`${API_URL}/api/auth/login`, data).pipe(
       tap((res) => {
@@ -34,7 +34,6 @@ export class AuthService {
     this.router.navigate(['/login']);
   }
 
-  // Used later to attach the token to requests that need a login
   getToken() {
     return localStorage.getItem('token');
   }

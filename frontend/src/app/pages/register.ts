@@ -21,17 +21,21 @@ import { AuthService } from '../auth.service';
             <input id="username" name="username" class="form-control" [(ngModel)]="username" required>
           </div>
           <div class="mb-3">
-            <label for="password" class="form-label">Password</label>
+            <label for="email" class="form-label">Email</label>
+            <input id="email" name="email" type="email" class="form-control" [(ngModel)]="email" required>
+          </div>
+          <div class="mb-3">
+            <label for="password" class="form-label">Password (6+ characters)</label>
             <input id="password" name="password" type="password" class="form-control" [(ngModel)]="password" required>
           </div>
           <div class="mb-3">
-            <label for="confirm" class="form-label">Confirm password</label>
+            <label for="confirm" class="form-label">Confirm Password</label>
             <input id="confirm" name="confirm" type="password" class="form-control" [(ngModel)]="confirm" required>
           </div>
-          <button type="submit" class="btn btn-dark">Create account</button>
+          <button type="submit" class="btn btn-danger">Register</button>
         </form>
 
-        <p class="mt-3">Already have an account? <a routerLink="/login">Login</a></p>
+        <p class="mt-3">Already have an account? <a routerLink="/login">Login here</a></p>
       </div>
     </div>
   `
@@ -41,20 +45,21 @@ export class RegisterPage {
   private router = inject(Router);
 
   username = '';
+  email = '';
   password = '';
   confirm = '';
   error = signal('');
 
-  // Checks the two passwords match, then asks the API to create the account
+  // Checks the passwords match, registers, then goes to the login page
   onSubmit() {
     this.error.set('');
     if (this.password !== this.confirm) {
       this.error.set('Passwords do not match.');
       return;
     }
-    this.auth.register({ username: this.username, password: this.password }).subscribe({
+    this.auth.register({ username: this.username, email: this.email, password: this.password }).subscribe({
       next: () => this.router.navigate(['/login']),
-      error: () => this.error.set('Registration failed. That username may already be taken.')
+      error: (err) => this.error.set(err.error?.message || 'Registration failed.')
     });
   }
 }
