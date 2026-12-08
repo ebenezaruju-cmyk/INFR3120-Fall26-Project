@@ -1,3 +1,4 @@
+// On success the API returns a token, which AuthService saves in the browser.
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';

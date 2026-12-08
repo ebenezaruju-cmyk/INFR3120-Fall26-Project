@@ -1,5 +1,6 @@
+// Root component: the shell around every page (nav bar + the page that is currently showing).
 import { Component, inject } from '@angular/core';
-import { RouterOutlet, RouterLink } from '@angular/router';
+import { RouterOutlet, RouterLink } from '@angular/router'; // RouterOutlet is where pages appear; RouterLink makes the Login link work
 import { AuthService } from './auth.service';
 
 @Component({
