@@ -1,59 +1,32 @@
-# Frontend
+# IT Incident Tracker - Angular Front End
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+Front end for the Group 50 IT Incident Tracker (INFR3120 Project Part 2).
+Back end API (Express, MongoDB Atlas, JWT) by Ebenezar Uju.
+Front end (Angular) by Mohammad Bilal Sikandar.
 
-## Development server
+Live site: https://incident-tracker-group50.netlify.app
+API: https://incident-tracker-api-2eti.onrender.com
 
-To start a local development server, run:
+## Features
+- Register and login pages (token saved in the browser after login)
+- Nav bar shows Login when logged out and Logout when logged in
+- Route guard: creating and editing incidents redirects to login if not logged in
+- HTTP interceptor adds the login token to every API request
+- Pages to list, create, edit and delete incidents
+- Styled with Bootstrap and the project logo
 
-```bash
-ng serve
-```
+## Run locally
+1. `npm install`
+2. Set `API_URL` in `src/app/api.config.ts`
+3. `npx ng serve` and open http://localhost:4200
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Deployment
+The Angular build (`npx ng build`) is deployed as a static site on Netlify,
+separate from the API. `public/_redirects` makes page refreshes work.
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## Code sources
+- Angular framework and CLI project template (angular.dev)
+- Bootstrap 5 (getbootstrap.com) for styling
+- Structure was from coursework, slides, lecture videos
+- The project logo came from the team's Part 1 project
+- Claude was used for guidance and help with intial ideas for parts of the Angular code. 
